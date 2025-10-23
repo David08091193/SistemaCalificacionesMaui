@@ -1,0 +1,76 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SistemaCalificacionesMaui.MainPage"
+    Title="">
+
+    
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Image Source="unnamed.png"
+                    HeightRequest="200"
+                    HorizontalOptions="Center"
+                    Aspect="AspectFit"
+                    Margin="0,10,0,20" />
+            <Label Text="SISTEMA DE CALIFICACIONES U.ISRAEL"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Picker de estudiantes -->
+            <Label Text="Seleccione Estudiante:" FontAttributes="Bold" />
+            <Picker x:Name="pickerEstudiantes">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>David Navarrete</x:String>
+                        <x:String>Daniel Torres</x:String>
+                        <x:String>Luis Llumiquinga</x:String>
+                        <x:String>Genesis Columba</x:String>
+                        <x:String>Mateo Cevallos</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- PARCIAL 1 -->
+            <Frame BorderColor="Gray" CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label Text="PARCIAL 1" FontAttributes="Bold" FontSize="18" />
+                    <Entry x:Name="txtSeg1" Placeholder="Ingrese Nota Seguimiento (0-10)" Keyboard="Numeric" />
+                    <Entry x:Name="txtExam1" Placeholder="Ingrese Nota Examen (0-10)" Keyboard="Numeric" />
+                    <Button Text="Calcular Parcial 1" Clicked="OnCalcularParcial1Clicked" />
+                    <Label x:Name="lblParcial1" Text="Nota Parcial 1: -" FontAttributes="Bold" TextColor="DarkBlue" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- PARCIAL 2 -->
+            <Frame BorderColor="Gray" CornerRadius="10">
+                <VerticalStackLayout>
+                    <Label Text="PARCIAL 2" FontAttributes="Bold" FontSize="18" />
+                    <Entry x:Name="txtSeg2" Placeholder="Ingrese Nota Seguimiento 2 (0-10)" Keyboard="Numeric" />
+                    <Entry x:Name="txtExam2" Placeholder="Ingrese Nota Examen 2 (0-10)" Keyboard="Numeric" />
+                    <Button Text="Calcular Parcial 2" Clicked="OnCalcularParcial2Clicked" />
+                    <Label x:Name="lblParcial2" Text="Nota Parcial 2: -" FontAttributes="Bold" TextColor="DarkBlue" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Fecha -->
+            <DatePicker x:Name="dpFecha" />
+
+            <!-- NOTA FINAL -->
+            <Frame BorderColor="Gray" CornerRadius="10" BackgroundColor="#d0d0f0">
+                <VerticalStackLayout>
+                    <Label Text="NOTA FINAL" FontAttributes="Bold" FontSize="18" />
+                    <Label x:Name="lblNotaFinal" Text="-" FontAttributes="Bold" FontSize="16" />
+                    <Label x:Name="lblResultado" Text="" FontAttributes="Bold" />
+                    <Button Text="CALCULAR NOTAS DEL ESTUDIANTE"
+                            BackgroundColor="DarkBlue"
+                            TextColor="White"
+                            Clicked="OnCalcularFinalClicked" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
